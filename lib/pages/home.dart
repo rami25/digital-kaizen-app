@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/pages/form.dart';
 import 'package:flutter_application_1/pages/profile.dart';
 import 'package:flutter_application_1/pages/signInPage.dart';
 import 'package:flutter_application_1/services/api.dart';
@@ -90,18 +91,17 @@ class _HomePageState extends State<HomePage> {
     setState(() {
       _currentIndex = index;
     });
-
     if (index == 1) {
       Future.delayed(Duration(milliseconds: 100), () {
         FocusScope.of(context).requestFocus(_searchFocusNode);
       });
     }
-
     if (index == 2) {
       if (!_isLoggedIn) {
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => const SignInPage()),
+          // MaterialPageRoute(builder: (context) => const SignInPage()),
+          MaterialPageRoute(builder: (context) => SatisfactionFormPage()),
         );
       } else {
         Navigator.push(
@@ -118,7 +118,6 @@ class _HomePageState extends State<HomePage> {
     _searchController.dispose();
     super.dispose();
   }
-  ///
 
   Drawer drawer(BuildContext context) {
     return Drawer(

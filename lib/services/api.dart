@@ -5,18 +5,15 @@ import 'dart:convert';
 import '../models/user.dart';
 
 class Api {
-  final String apiBaseUrl = 'http://localhost:3000/api/pcd0/client';
+  final String apiBaseUrl = 'http://localhost:3000/api/user';
   final storage = FlutterSecureStorage();
-
   Future<bool> signIn(UserCredentials credentials) async {
     final url = Uri.parse('$apiBaseUrl/sign-in');
-
     final response = await http.post(
       url,
       headers: {'Content-Type': 'application/json'},
       body: jsonEncode(credentials.toJson()),
     );
-
     if (response.statusCode == 200) {
       final data = jsonDecode(response.body);
       await storage.write(key: 'token', value: data['jwt']);
@@ -29,31 +26,9 @@ class Api {
       return false;
     }
   }
-
-  Future<bool> signUp(User user) async {
-    final url = Uri.parse('$apiBaseUrl/sign-up');
-
-    final response = await http.post(
-      url,
-      headers: {'Content-Type': 'application/json'},
-      body: jsonEncode(user.toJson()),
-    );
-
-    if (response.statusCode == 200) {
-      final data = jsonDecode(response.body);
-      // await storage.write(key: 'token', value: data['token']);
-      print(data['message']);
-      return true;
-    } else {
-      print('signing failed');
-      return false;
-    }
-  }
-
   Future<void> logout() async {
     await storage.delete(key: 'token');
   }
-
   Future<bool> isLoggedIn() async {
     final token = await storage.read(key: 'token');
     return token != null;
