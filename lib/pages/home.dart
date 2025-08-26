@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/pages/FormsListPage.dart';
+import 'package:flutter_application_1/pages/FormManagerPage.dart'; 
+import 'package:flutter_application_1/pages/UserManagerPage.dart';
 import 'package:flutter_application_1/pages/form.dart';
 import 'package:flutter_application_1/pages/profile.dart';
 import 'package:flutter_application_1/pages/signInPage.dart';
+import 'package:flutter_application_1/pages/signUpPage.dart';
 import 'package:flutter_application_1/services/api.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class HomePage extends StatefulWidget {
-  HomePage({super.key});
+  const HomePage({super.key});
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -39,10 +43,20 @@ class _HomePageState extends State<HomePage> {
     return Scaffold(
       appBar: appBar(),
       endDrawer: drawer(context),
-      backgroundColor: Colors.indigo[50],
+      backgroundColor: const Color.fromARGB(255, 178, 232, 194),
       body : Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+         SizedBox(height : 50,),
+        Center(
+          child: Image.network(
+            'assets/images/dayem.png',
+            width: 400,
+            height: 400,
+            fit: BoxFit.cover, // optional, for scaling
+          ),
+        ),
+
           // searchField(),
           SizedBox(height : 40,),
           // Title
@@ -65,9 +79,11 @@ class _HomePageState extends State<HomePage> {
 
   BottomNavigationBar bottomNavBar() {
     return BottomNavigationBar(
+      type: BottomNavigationBarType.fixed,
       currentIndex: _currentIndex,
       onTap: _onTabTapped,
       selectedItemColor: Colors.white,
+      unselectedItemColor: Colors.white,
       backgroundColor : Colors.blue,
       items: const [
         BottomNavigationBarItem(
@@ -75,8 +91,12 @@ class _HomePageState extends State<HomePage> {
           label: 'Home',
         ),
         BottomNavigationBarItem(
-          icon: Icon(Icons.search),
-          label: 'Search',
+          icon: Icon(Icons.description), // or Icons.note
+          label: 'Form', //'Script / Fill Form',
+        ),
+        BottomNavigationBarItem(
+          icon: Icon(Icons.add),
+          label: 'New',
         ),
         BottomNavigationBarItem(
           icon: Icon(Icons.person),
@@ -91,17 +111,26 @@ class _HomePageState extends State<HomePage> {
     setState(() {
       _currentIndex = index;
     });
-    if (index == 1) {
+    if (index == 0) {
       Future.delayed(Duration(milliseconds: 100), () {
         FocusScope.of(context).requestFocus(_searchFocusNode);
       });
+    }
+    if (index == 1) {
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => FormsListPage()),
+        );
     }
     if (index == 2) {
       if (!_isLoggedIn) {
         Navigator.push(
           context,
           // MaterialPageRoute(builder: (context) => const SignInPage()),
-          MaterialPageRoute(builder: (context) => SatisfactionFormPage()),
+          // MaterialPageRoute(builder: (context) => SignUpPage()),
+          // MaterialPageRoute(builder: (context) => UserManagerPage()),
+          MaterialPageRoute(builder: (context) => FormManagerPage()),
+          // MaterialPageRoute(builder: (context) => FormsListPage()),
         );
       } else {
         Navigator.push(
@@ -109,6 +138,12 @@ class _HomePageState extends State<HomePage> {
           MaterialPageRoute(builder: (context) => ProfilePage()),
         );
       }
+    }
+    if (index == 3) {
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => UserManagerPage()),
+        );
     }
   }
 
@@ -124,7 +159,7 @@ class _HomePageState extends State<HomePage> {
       child: ListView(
         padding: EdgeInsets.zero,
         children: <Widget>[
-          Container(
+          SizedBox(
             height: 65,
             child: DrawerHeader(
               decoration: BoxDecoration(
@@ -246,7 +281,7 @@ class _HomePageState extends State<HomePage> {
                 padding: const EdgeInsets.all(12),
                 child: SvgPicture.network('assets/icons/search.svg'),
               ),
-              suffixIcon: Container(
+              suffixIcon: SizedBox(
                 width: 100,
                 child: IntrinsicHeight(
                   child: Row(

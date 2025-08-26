@@ -1,24 +1,26 @@
 class User {
-  String userName;
+  String firstName;
+  String lastName;
   String email;
   String password;
   int role;
-  int gsm;
+  DateTime createdAt;
 
   User({
-    required this.userName,
+    required this.firstName,
+    required this.lastName,
     required this.email,
     required this.password,
     required this.role,
-    required this.gsm,
-  });
+    DateTime? createdAt,
+  }) : createdAt = createdAt ?? DateTime.now();
 
   Map<String, dynamic> toJson() => {
-    'userName' : userName,
+    'first_name' : firstName,
+    'last_name' : lastName,
     'email' : email,
     'password' : password,
-    'role' : role,
-    'gsm' : gsm
+    'role' : role
   };
 }
 

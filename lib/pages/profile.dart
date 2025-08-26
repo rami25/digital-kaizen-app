@@ -67,7 +67,7 @@ Widget build(BuildContext context) {
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 8.0),
                       child: Text(
-                        userName!,
+                        userName,
                         style: const TextStyle(fontSize: 18, fontWeight : FontWeight.bold, color : Colors.blueGrey),
                       ),
                     ),
@@ -85,7 +85,7 @@ Widget build(BuildContext context) {
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 8.0),
                       child: Text(
-                        email!,
+                        email,
                         style: const TextStyle(fontSize: 18, fontWeight : FontWeight.bold, color : Colors.blueGrey),
                       ),
                     ),
